@@ -1,0 +1,1 @@
+import{n as e,t}from"./index-veAss70c.js";var n=e(),r=()=>(0,n.jsx)(t,{to:`/`,replace:!0});export{r as component};
