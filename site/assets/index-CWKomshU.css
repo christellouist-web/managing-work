@@ -150,3 +150,97 @@
   .custom-cursor { display: none!important; }
   .hero-scrub .scroll-scrub__body { color: #ccc8d1; text-shadow: none; }
 }
+
+/* Mobile refinement v3 — consistent capsules, uncropped content, aligned footer. */
+@media (max-width: 760px) {
+  :root { --mobile-gutter: clamp(20px, 6.2vw, 28px); --mobile-card-radius: 18px; --mobile-pill-radius: 999px; }
+  html { scrollbar-gutter: auto; }
+  html.has-scroll-reveals .scroll-reveal,
+  html.has-scroll-reveals .scroll-reveal[data-reveal-direction],
+  html.has-scroll-reveals .scroll-reveal[data-reveal-direction].is-visible {
+    clip-path: none!important; -webkit-clip-path: none!important; opacity: 1!important;
+    filter: none!important; transform: none!important; transition: none!important;
+  }
+  main, .section-pad { min-width: 0; max-width: 100%; }
+  .hero-wrap { padding-inline: var(--mobile-gutter); }
+  .section-pad > *, .section-pad > .section-heading, .section-pad > .work-intro-line {
+    width: calc(100% - 2 * var(--mobile-gutter)); max-width: 100%; min-width: 0; margin-inline: auto;
+  }
+  /* All action selectors are pills; media and multi-line information cards share rounded corners. */
+  .site-nav .mobile-nav-toggle { border-radius: var(--mobile-pill-radius); }
+  .aman-role-current { border: 1px solid rgba(184,164,255,.17); border-radius: var(--mobile-card-radius); background: rgba(184,164,255,.06); padding: 14px 18px; gap: 7px; }
+  .aman-role-current strong { font-weight: 400; font-size: 15px; }
+  .aman-role-switch { gap: 10px; margin-block: 18px 22px; }
+  .aman-role-switch button { min-height: 78px; border-radius: 22px; padding: 13px 14px; grid-template-columns: 20px minmax(0,1fr); gap: 4px 7px; background: transparent; border: 1px solid rgba(244,241,235,.18); box-shadow: none; transform: none!important; }
+  .aman-role-switch button.is-active { border-color: var(--lav); background: rgba(184,164,255,.08); box-shadow: none; }
+  .aman-role-switch button strong { font-weight: 400; font-size: 13px; line-height: 1.3; }
+  .aman-role-switch button small { font-size: 11px; line-height: 1.4; }
+  .aman-workflow-tabs { gap: 10px; margin-block: 20px 26px; }
+  .aman-workflow-tab { border-radius: var(--mobile-pill-radius); min-height: 48px; padding: 9px 12px; gap: 6px; background: transparent; border: 1px solid rgba(244,241,235,.19); box-shadow: none; justify-content: center; transform: none!important; }
+  .aman-workflow-tab.is-active { border-color: var(--lav); background: rgba(184,164,255,.08); }
+  .aman-workflow-tab strong { font-size: 12px; font-weight: 400; line-height: 1.3; }
+  .case-step-tab, .case-step-tab.is-active { border-radius: var(--mobile-pill-radius); border: 1px solid rgba(244,241,235,.17); background: transparent; box-shadow: none; min-height: 54px; }
+  .case-step-tab.is-active { border-color: var(--lav); background: rgba(184,164,255,.08); }
+  .video-tab, .video-tab.is-active { border-radius: var(--mobile-pill-radius); box-shadow: none; }
+  .pulse-story-choice, .pulse-story-choice.is-active { border-radius: var(--mobile-pill-radius)!important; overflow: hidden; }
+  .pulse-story-choice::after { display: none; }
+  .video-stepper button, .workflow-actions button, .workflow-controls button, .cv-download-icon,
+  .contact-method i, .visual-gallery-card-arrow, .portfolio-image-hint { border-radius: var(--mobile-pill-radius); }
+  .aman-main-image, .aman-workflow-image, .shapeup-image, .pulsebox-board-master, .visual-art, .divinia-feed,
+  .aman-spec, .pulse-story-panel, .video-player-frame, .digi7-project-card,
+  .video-pick, .visual-gallery-card, .visual-gallery-card.is-active {
+    border-radius: var(--mobile-card-radius)!important; min-width: 0;
+  }
+  .aman-main-image .portfolio-image-trigger, .aman-workflow-image .portfolio-image-trigger,
+  .shapeup-image .portfolio-image-trigger, .pulsebox-board-master .portfolio-image-trigger, .divinia-feed .portfolio-image-trigger { min-height: 0; border-radius: 12px; overflow: hidden; }
+  .aman-main-image .portfolio-image-trigger img, .aman-workflow-image .portfolio-image-trigger img,
+  .shapeup-image .portfolio-image-trigger img, .pulsebox-board-master .portfolio-image-trigger img,
+  .divinia-feed .portfolio-image-trigger img {
+    width: 100%; height: auto; max-width: 100%; max-height: none; aspect-ratio: auto; object-fit: contain; object-position: center; display: block;
+  }
+  .aman-workflow-image { padding: 8px; background: #f7f7f5; }
+  .aman-workflow-image figcaption { flex-wrap: wrap; gap: 6px; white-space: normal; overflow-wrap: anywhere; }
+  /* Rounded CV actions aligned with the rest of the page, without harsh square outlines. */
+  .cv-actions { gap: 12px; margin-top: 30px; }
+  .cv-actions .cv-preview-card, .cv-actions .cv-download-card { border-radius: var(--mobile-pill-radius); min-height: 64px; padding: 10px 12px 10px 20px; border: 1px solid rgba(184,164,255,.45); background: rgba(184,164,255,.07); box-shadow: none; }
+  .cv-actions .cv-download-copy strong { font-size: 16px; font-weight: 400; }
+  .cv-actions .cv-download-icon, .contact-method i { flex: 0 0 40px; width: 40px; height: 40px; border: 1px solid rgba(184,164,255,.42); border-radius: 50%; color: var(--lav); font-variant-emoji: text; font-family: Arial, sans-serif; }
+  /* Footer uses one column and one gutter, including on iOS with collapsed browser chrome. */
+  .contact-section.section-pad { grid-template-columns: minmax(0,1fr); justify-items: stretch; gap: 32px; width: 100%; max-width: 100%; padding: 68px var(--mobile-gutter) max(74px, calc(env(safe-area-inset-bottom, 0px) + 40px)); }
+  .contact-section.section-pad > *, .contact-section .contact-action.contact-details { width: 100%; max-width: 100%; min-width: 0; margin-inline: 0; }
+  .contact-section .contact-intro h2 { margin: 0; line-height: 1.14; }
+  .contact-section .contact-action.contact-details { margin: 0; gap: 12px; }
+  .contact-section .contact-method { border-radius: var(--mobile-pill-radius); border: 1px solid rgba(244,241,235,.13); background: transparent; padding: 14px 12px 14px 18px; gap: 10px; min-height: 70px; transform: none; }
+  .contact-method small { font-size: 10px; font-weight: 400; }
+  .contact-method strong { font-size: clamp(13px,3.8vw,16px); font-weight: 400; overflow-wrap: anywhere; }
+  .contact-method > span { min-width: 0; gap: 5px; }
+  .footer-bottom { display: grid; grid-template-columns: minmax(0,1fr); gap: 13px; margin-top: 12px; padding-top: 22px; line-height: 1.6; color: #a49dac; font-size: 11px; overflow: visible; }
+  .footer-bottom a { min-height: 44px; justify-self: start; align-content: center; display: grid; }
+  .footer-coda { display: grid!important; grid-template-columns: 26px minmax(0,1fr) 26px; grid-template-rows: auto auto; gap: 5px 10px; justify-content: center; align-items: center; height: auto!important; min-height: 80px; margin: 0; padding: 16px 0; border-top: 1px solid rgba(184,164,255,.14); overflow: visible!important; }
+  .footer-coda::before, .footer-coda > i { display: none; }
+  .footer-coda > span { width: 26px; height: 26px; grid-row: 1 / 3; justify-self: center; transform: none!important; box-shadow: none; border-radius: 50%; font-size: 0!important; }
+  .footer-coda > span::after { content: "\2733\FE0E"; font: 400 14px/1 Arial, sans-serif; }
+  .footer-coda > span:first-child { grid-column: 1; }
+  .footer-coda > span:last-child { grid-column: 3; }
+  .footer-coda > strong { grid-column: 2; white-space: normal; font-size: 10px; font-weight: 400; line-height: 1.45; text-align: center; letter-spacing: .09em; }
+}
+@media (max-width: 370px) {
+  .aman-workflow-tabs { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .aman-role-switch button { padding-inline: 11px; }
+  .contact-section .contact-method { padding-left: 14px; }
+}
+
+/* V3 audit corrections: round outer artwork frame and align project selector with other pills. */
+@media (max-width: 760px) {
+  .hero-proof-selector { border: 0; margin-top: 14px; gap: 8px; }
+  .hero-proof .hero-proof-choice, .hero-proof .hero-proof-choice.is-active {
+    border-radius: var(--mobile-pill-radius)!important; min-height: 48px;
+    border: 1px solid rgba(244,241,235,.16); background: transparent; padding-inline: 5px; }
+  .hero-proof .hero-proof-choice.is-active { border-color: var(--lav); background: rgba(184,164,255,.08); }
+  .aman-workflow-view { border-radius: var(--mobile-card-radius); background: transparent; padding: 0; overflow: hidden; }
+  .aman-workflow-image { border: 0; border-radius: var(--mobile-card-radius) var(--mobile-card-radius) 12px 12px!important; }
+  .aman-workflow-copy { border-radius: 0 0 var(--mobile-card-radius) var(--mobile-card-radius); }
+  .visual-art .portfolio-image-trigger, .divinia-feed .portfolio-image-trigger { border-radius: 12px; overflow: hidden; }
+  .visual-art .portfolio-image-trigger img, .visual-before-after img { object-fit: contain!important; }
+  .case-navigator-controls button, .aman-workflow-copy button { border-radius: var(--mobile-pill-radius); min-height: 44px; }
+}
