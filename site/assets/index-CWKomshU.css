@@ -639,3 +639,46 @@
   .video-tab { padding-inline: 9px; font-size: 12px; }
   .hero-proof-choice i { font-size: 9px; }
 }
+
+/* V5 mobile optical-centering and detailed board inspection, verified in the phone preview. */
+@media(max-width:760px){
+  #aman .pulse-story-choice strong { align-self:center!important; justify-self:start; margin:0; }
+  /* Zero-size text nodes must not take up grid rows above the drawn icons. */
+  .hero-proof .hero-proof-arrow, .pulse-story-choice .pulse-story-arrow,
+  .site-nav .mobile-nav-panel a b { position: relative; }
+  .hero-proof .hero-proof-arrow { width:32px; height:32px; border-radius:50%; border:1px solid var(--phone-line); }
+  .hero-proof-arrow::after, .pulse-story-arrow::after, .visual-gallery-card-arrow::after,
+  .site-nav .mobile-nav-panel a b::after, .site-nav .mobile-nav-icon::before {
+    position:absolute; inset:50% auto auto 50%; transform:translate(-50%,-50%); margin:0!important;
+  }
+  .site-nav .mobile-nav-icon { position:relative; }
+  .video-player-frame .video-center-play::after, .video-control-button[aria-label="Play video"] span::after,
+  .video-pick-image>span.video-pick-play::after {
+    position:absolute; inset:50% auto auto 50%; transform:translate(-33.333%,-50%);
+    margin:0!important;
+  }
+  .video-control-button[aria-label="Pause video"] span::after {
+    position:absolute; inset:50% auto auto 50%; transform:translate(-50%,-50%); margin:0;
+  }
+  .video-mute-button>span::before { position:absolute; top:3px; left:3px; margin:0; }
+  .image-lightbox .image-lightbox-head button { flex-shrink:0; gap:6px; min-width:72px; padding-inline:12px; }
+  .image-lightbox .image-lightbox-head p { font-size:12px; line-height:1.45; }
+  .image-lightbox figure:has(img[src$="aman-original-board.png"]) {
+    display:flex; align-items:flex-start; flex-direction:column;
+    overflow:auto; max-height:calc(76dvh - 64px); padding-top:0; scrollbar-width:thin;
+    overscroll-behavior:contain; touch-action:pan-x pan-y;
+  }
+  .image-lightbox figure:has(img[src$="aman-original-board.png"])::before {
+    content:"Swipe to explore the full-resolution project board";
+    color:#d2c9e6; position:sticky; left:0; align-self:flex-start; width:calc(100vw - 46px);
+    padding:10px 0; font:400 13px/1.4 Outfit,Arial,sans-serif;
+  }
+  .image-lightbox figure img[src$="aman-original-board.png"] {
+    width:1050px; max-width:none; height:auto; max-height:none; flex:0 0 auto;
+  }
+  .image-lightbox figure:has(img[src$="aman-original-board.png"]) figcaption { position:sticky; left:0; text-align:left; max-width:calc(100vw - 46px); }
+  #aman .case-navigator-track, #aman .aman-workflow-tabs { scrollbar-width:none; padding-bottom:4px; }
+  #aman .case-navigator-track::-webkit-scrollbar, #aman .aman-workflow-tabs::-webkit-scrollbar { display:none; }
+  #aman .case-navigator::before { content:"CASE STUDY  /  06 CHAPTERS  ·  SWIPE ↔"; }
+  #aman .aman-workflow-explorer .aman-workflow-tabs { margin-bottom:8px; }
+}
